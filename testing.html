@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReWrite</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F7FA;--card:#fff;--text:#171923;--muted:#777B89;--line:#E3E5EC;--side:#171923;--accent:#3478D4;--accent-bg:color-mix(in srgb,var(--accent) 12%,var(--card));--r:12px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1117;--card:#181B24;--text:#ECEDF2;--muted:#9A9EAD;--line:#2A2E3B;--side:#0B0D12}}
+:root[data-theme="dark"]{--bg:#0F1117;--card:#181B24;--text:#ECEDF2;--muted:#9A9EAD;--line:#2A2E3B;--side:#0B0D12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+.app{display:flex;min-height:100vh}
+.side{width:260px;background:var(--side);color:#E9EAF0;padding:18px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+.logo{font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px;padding:2px 6px}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:15px}
+.nav{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:#B9BCC9;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer;text-align:left}
+.nav:hover{background:#ffffff14;color:#fff}.nav.on{background:#ffffff1f;color:#fff}
+.count{margin-left:auto;font-size:12px;opacity:.7}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.sl{font-size:12px;color:#7F8394;padding:10px 10px 4px}
+.grow{flex:1}
+.chrome{border:1px solid #ffffff22;border-radius:10px;padding:12px;font-size:13px;color:#B9BCC9}
+.chrome p{margin:4px 0 10px}
+.btn{font:inherit;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.wide{width:100%}
+.side .btn.ghost{background:transparent;color:#fff;border-color:#ffffff33}
+.btn:focus-visible,.nav:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.main{flex:1;min-width:0;padding:32px clamp(16px,4vw,48px);max-width:1100px}
+h1{font-size:26px;margin:0;letter-spacing:-.01em}
+h3{margin:0 0 4px;font-size:16px}
+.muted{color:var(--muted)}.lead{margin:6px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:left;color:inherit;font:inherit}
+button.card{cursor:pointer}button.card:hover{border-color:var(--accent)}
+.card p{margin:4px 0}
+.newcard{display:grid;place-items:center;border-style:dashed;color:var(--muted);min-height:120px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px}.sp{flex:1}
+.title-in{font:inherit;font-size:22px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);min-width:0;width:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.stat b{display:block;font-size:22px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--accent-bg);color:var(--accent);font-size:13px;margin:0 6px 6px 0}
+.sec{margin:28px 0 12px;font-size:17px}
+.traits{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.trait h3{font-size:14px;color:var(--muted);font-weight:500}
+.trait b{display:block;margin-bottom:6px}
+.trait p{margin:0;font-size:13px;color:var(--muted)}
+.samples{display:grid;gap:12px}
+.sample{display:grid;gap:8px}.sample p{margin:0;white-space:pre-wrap}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;padding:0}
+textarea,input[type=text],select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text)}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-weight:500;margin:14px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.out{margin-top:16px}.out p{margin:8px 0;max-width:68ch}
+.overlay{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:30}
+.modal{background:var(--card);border-radius:14px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sw button.on{border-color:var(--text)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#171923;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw}
+#toast.show{opacity:1}
+.menu{display:none}.scrim{display:none}
+@media(max-width:820px){
+.side{position:fixed;left:0;top:0;bottom:0;z-index:20;transform:translateX(-100%);transition:transform .2s;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.side.open{transform:none}
+.scrim.show{display:block;position:fixed;inset:0;background:#0007;z-index:15}
+.menu{display:inline-block;margin-bottom:14px}.main{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+/* =====================================================================
+   SIMULATED AI  (self-contained; replace analyze() and generate() with
+   API calls later. The rest of the app only uses RewriteAI.* methods.)
+   ===================================================================== */
+const RewriteAI=(()=>{
+const STOP=new Set("the and but for with are was were been its this that these those you his her their from not have has had does did will would can could there what which who then than they our your about into when them also just more some very".split(" "));
+const TRANS=["however","therefore","furthermore","moreover","additionally","in addition","as a result","in conclusion","consequently","overall","meanwhile","also","still","instead","plus","anyway","honestly","basically","finally"];
+const UP=[["use","utilize"],["big","substantial"],["help","facilitate"],["changed","transformed"],["show","demonstrate"],["many","numerous"],["began","originated"],["important","significant"],["moved","migrated"],["much faster","considerably faster"],["find","obtain"]];
+const CASUAL=[["many","a lot of"],["much faster","way faster"],["it is","it’s"],["there is","there’s"],["that is","that’s"],["is not","isn’t"]];
+const BANK=[
+{re:/industrial revolution/i,t:"the Industrial Revolution",atoms:["the Industrial Revolution was a turning point in how people lived and worked","it began in Britain in the late 1700s, where coal, iron, and growing trade came together","new machines like the steam engine made it possible to produce goods much faster","many families moved from farms to cities to find jobs in factories","these changes show how new technology can reshape society"]},
+{re:/social media/i,t:"social media",atoms:["social media has changed how people talk to each other","it began with simple profiles and grew into a global network of feeds and videos","many people use it to share news, stay in touch, and find communities","it also raises concerns about attention, privacy, and trust","these trade-offs show why the topic is worth a closer look"]}];
+const GENERIC=["there is a lot to unpack when it comes to {t}","the story behind it involves several causes that built on one another","technology, economics, and everyday habits all played a part","looking closely at it helps explain how we got to the present","these ideas show why it still matters today"];
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const wc=t=>(t.match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g)||[]).length;
+const sentencesOf=t=>(t.replace(/\s+/g," ").match(/[^.!?]+[.!?]*/g)||[]).map(s=>s.trim()).filter(s=>wc(s)>0);
+const top=(m,n,min)=>[...m.entries()].filter(e=>e[1]>=min).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0]);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+
+/* Samples in, structured persona out. */
+function analyze(samples){
+const text=samples.map(s=>s.text).join("\n\n");
+const words=text.toLowerCase().match(/[a-z]+(?:['’][a-z]+)?/g)||[];
+if(words.length<8)return null;
+const sents=sentencesOf(text),lens=sents.map(wc),n=words.length,ns=sents.length;
+const avgS=n/ns,sd=Math.sqrt(lens.reduce((a,l)=>a+(l-avgS)**2,0)/ns);
+const avgW=words.join("").length/n,span=Math.min(n,300),ttr=new Set(words.slice(0,span)).size/span;
+const cnt=re=>(text.match(re)||[]).length;
+const contr=cnt(/\b\w+(?:n['’]t|['’](?:re|ve|ll|m|d))\b/gi),fp=cnt(/\b(?:i|me|my|we|our)\b/gi);
+const q=cnt(/\?/g),ex=cnt(/!/g),commas=cnt(/,/g);
+const exm=cnt(/\b(?:for example|for instance|such as|like)\b/gi);
+const reason=cnt(/\b(?:because|therefore|since|consequently|as a result|thus|so)\b/gi);
+const paras=text.split(/\n\s*\n/).filter(p=>wc(p)>0),paraW=n/paras.length;
+const freq=new Map(),open=new Map(),tr=new Map();
+words.forEach(w=>{if(w.length>3&&!STOP.has(w))freq.set(w,(freq.get(w)||0)+1)});
+sents.forEach(s=>{const w=(s.toLowerCase().match(/[a-z]+/)||[""])[0];open.set(w,(open.get(w)||0)+1)});
+TRANS.forEach(t=>{const c=cnt(new RegExp("\\b"+t+"\\b","gi"));if(c)tr.set(t,c)});
+const sig=top(freq,4,2),openers=top(open,2,2),trans=top(tr,3,1);
+const formality=clamp(.5+(avgW-4.7)*.18-(contr/n)*6-(ex/ns)*.4-(fp/n)*1.2+(avgS-14)*.01,.05,.95);
+const elaborate=clamp((avgW-4.2)/1.4,0,1);
+const tone=formality>.65?"Formal":formality>.35?"Natural, semi-formal":"Casual and conversational";
+const sentL=avgS<11?"Short and punchy":avgS<19?"Moderate length":"Long and layered";
+const vr=sd/avgS,variety=vr>.5?"high":vr>.28?"moderate":"low";
+const vocab=elaborate>.66?"Advanced and specialized":elaborate>.33?"Moderate and accessible":"Plain and everyday";
+const f1=x=>x.toFixed(1);
+const traits=[
+{k:"Vocabulary",s:vocab,e:`Words average ${f1(avgW)} letters, and ${Math.round(ttr*100)}% of the first ${span} words are unique.`},
+{k:"Sentence structure",s:`${sentL}, ${variety} variety`,e:`Sentences average ${Math.round(avgS)} words (shortest ${Math.min(...lens)}, longest ${Math.max(...lens)}) with ${f1(commas/ns)} commas each.`},
+{k:"Tone",s:tone,e:`${contr} contractions, ${ex} exclamation marks, and ${fp} first-person words across ${n} words.`},
+{k:"Organization",s:`${paraW>70?"Developed":"Compact"} paragraphs${trans.length?" linked by transitions":" with few transitions"}`,e:trans.length?`Frequent connectors: ${trans.join(", ")}. Samples average ${Math.round(paraW)} words.`:`Connectors such as “however” or “therefore” are rare. Samples average ${Math.round(paraW)} words.`},
+{k:"Explanation",s:exm?"Illustrates with examples":"Explains directly",e:`${exm} example markers (“for example”, “such as”, “like”) found.`},
+{k:"Argumentation",s:reason/ns>.1?"Supports points with reasoning":"States points plainly",e:`${reason} reasoning words (“because”, “therefore”, “so”) found.`},
+{k:"Writing habits",s:sig.length?`Favorite words: ${sig.join(", ")}`:"No strong repeated words yet",e:openers.length?`Often opens sentences with “${openers.join("”, “")}”.`:`${q} questions across ${ns} sentences.`}];
+const voice=`${tone} voice with ${sentL.toLowerCase()} sentences and ${vocab.toLowerCase()} vocabulary.`;
+const title=`${formality>.65?"Formal":formality>.35?"Natural":"Casual"}, ${avgS<11?"punchy":avgS<19?"direct":"detailed"} writing`;
+return{voice,title,tone,sentL,vocab,conf:n<60?"low":n<200?"medium":"high",
+stats:{words:n,sentences:ns,avgSentence:Math.round(avgS)},traits,
+params:{target:clamp(Math.round(avgS),6,32),formality,elaborate,fp:fp/n,q:q/ns,ex:ex/ns,trans}}}
+
+const topic=r=>r.replace(/^\s*(?:please\s+)?(?:write|draft|give me|generate|compose|create)\s+(?:me\s+)?(?:an?\s+|the\s+)?(?:short\s+|brief\s+)?(?:introduction|intro|paragraph|essay|email|story|summary|post|opening)?\s*(?:about|on|explaining|describing|of|to|regarding)?\s*/i,"").replace(/[.?!\s]+$/,"")||"this topic";
+const swap=(x,pairs)=>pairs.reduce((s,[a,b])=>s.replace(new RegExp("\\b"+a+"\\b","g"),b),x);
+
+/* Request + persona in, styled text out. */
+function generate(req,persona){
+const p=persona.params,hit=BANK.find(b=>b.re.test(req)),t=hit?hit.t:topic(req);
+let atoms=(hit?hit.atoms:GENERIC.map(a=>a.replace("{t}",t))).slice();
+if(p.target<11)atoms=atoms.map(a=>{const i=a.indexOf(", ");return i>20?a.slice(0,i):a});
+const sents=[];let cur=[],len=0;
+const flush=()=>{if(cur.length)sents.push(cur.reduce((a,c,i)=>a+(i?(i%2?", and ":"; "):"")+c));cur=[];len=0};
+atoms.forEach(a=>{cur.push(a);len+=wc(a);if(len>=p.target*.85)flush()});flush();
+const tr=p.trans.length?p.trans:(p.formality>.6?["furthermore","in addition","overall"]:[]);
+const used=[];
+let out=sents.map((s,i)=>{let x=s;
+if(i>0&&tr.length&&/^(the|it|these|many|new|looking|this|technology|there|social|coal)\b/i.test(x)){const w=tr[(i-1)%tr.length];used.push(w);x=cap(w)+", "+low(x)}
+return x});
+let opener="";
+if(p.fp>.02){out[0]="I think "+low(out[0]);opener="first-person framing"}
+else if(p.formality<.3){out[0]="Honestly, "+low(out[0]);opener="casual opener"}
+out=out.map(cap);
+let hook=false;
+if(p.q>.08){out.unshift(`Why should anyone care about ${t}?`);hook=true}
+let text=out.map((s,i)=>s.replace(/[.!?]*$/,i===out.length-1&&p.ex>.1?"!":(s.endsWith("?")?"?":".")) ).join(" ");
+if(p.elaborate>.66)text=swap(text,UP);
+if(p.formality<.45||p.elaborate<.33&&p.formality<.5)text=swap(text,CASUAL);
+const chips=[`about ${p.target}-word sentences`,persona.tone.toLowerCase(),persona.vocab.toLowerCase()+" vocabulary"];
+if(used.length)chips.push("transitions: "+[...new Set(used)].join(", "));
+if(opener)chips.push(opener);if(hook)chips.push("rhetorical question");if(p.ex>.1)chips.push("exclamation");
+return{text,chips}}
+return{analyze,generate,wordCount:wc}})();
+
+/* =====================================================================
+   APP: contexts, storage, views
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const fmt=t=>new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const ACCENTS={Blue:"#3478D4",Violet:"#7C5CD6",Emerald:"#1F9D6B",Rose:"#D6456B",Amber:"#C98A12",Teal:"#1A8F9A"};
+const KEY="rewrite_prototype_v1";let mem=null;
+const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem?JSON.parse(mem):null};
+const save=()=>{const s=JSON.stringify({user:S.user,contexts:S.contexts});mem=s;try{localStorage.setItem(KEY,s)}catch(e){}};
+const mk=(name,texts)=>{const c={id:uid(),name,created:Date.now(),updated:Date.now(),samples:texts.map(t=>({id:uid(),text:t,added:Date.now()})),persona:null};c.persona=RewriteAI.analyze(c.samples);return c};
+const seed=()=>({user:{name:"Alex",accent:ACCENTS.Blue},contexts:[
+mk("Academic",["The expansion of public education during the nineteenth century fundamentally altered the relationship between citizens and the state. Furthermore, governments recognized that literacy was essential to economic development, and consequently they invested heavily in schools. This investment, however, was unevenly distributed across regions, which produced significant disparities in opportunity. In conclusion, the evidence suggests that educational reform was both a social necessity and a political strategy.","Historians have long debated the causes of the French Revolution. One interpretation emphasizes economic hardship, whereas another highlights the influence of Enlightenment ideas on political expectations. Moreover, the fiscal crisis of the monarchy created conditions in which reform became unavoidable. Therefore, a comprehensive explanation must consider the interaction of these factors rather than relying on a single cause."]),
+mk("Professional",["Hi Dana, thanks for sending over the draft. I reviewed the budget section and have two quick notes. First, the vendor costs look higher than last quarter, so let’s confirm the numbers before Friday. Second, can you add a short timeline? Happy to jump on a call if that’s easier. Thanks again for the help.","Hello team, here is a quick update on the project. We finished the design review and the build is on track for next week. Please send me any blockers by Wednesday. I will share a summary with leadership after that. Let me know if you have questions."]),
+mk("Creative (fiction)",["The rain wouldn’t stop. Mara pressed her face to the window and watched the street turn silver. Where did everyone go? She grabbed her coat anyway. Something was waiting out there, and she knew it!","Nobody believed him. Eli didn’t care. He ran down the hill, heart pounding, the lantern swinging wildly. Was that a voice? He stopped. Silence. Then a whisper in the dark, and he grinned like a kid!"])]});
+const S=Object.assign(load()||seed(),{page:"dash",ctxId:null,modal:null,rename:false,confirmDel:false,side:false,gen:{ctxId:null,req:"Write an introduction explaining the causes of the Industrial Revolution.",out:null}});
+const cur=()=>S.contexts.find(c=>c.id===S.ctxId);
+const chips=a=>a.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+const evid=p=>p?({low:"Limited evidence",medium:"Moderate evidence",high:"Strong evidence"})[p.conf]:"No persona yet";
+const pl=(n,w)=>`${n} ${w}${n==1?"":"s"}`;
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3200)};
+
+function sidebar(){return `<aside class="side ${S.side?"open":""}">
+<div class="logo"><span class="mark">R</span>ReWrite</div>
+<button class="btn primary wide" data-act="newctx">+ New context</button>
+<nav><button class="nav ${S.page==="dash"?"on":""}" data-act="dash">Dashboard</button>
+<button class="nav ${S.page==="gen"?"on":""}" data-act="genNav">Generate writing</button>
+<div class="sl">Contexts</div>
+${S.contexts.map(c=>`<button class="nav ${S.page==="ctx"&&S.ctxId===c.id?"on":""}" data-act="open" data-id="${c.id}"><i class="dot"></i>${esc(c.name)}<span class="count">${c.samples.length}</span></button>`).join("")||`<div class="sl">No contexts yet</div>`}</nav>
+<div class="grow"></div>
+<div class="chrome"><b>ReWrite for Chrome</b><p>Use your personas in Docs, Gmail, and Notion with the same account.</p><button class="btn ghost wide" data-act="chrome">Download for Chrome</button></div>
+<button class="nav ${S.page==="settings"?"on":""}" data-act="settings">Account settings</button></aside>`}
+
+function dash(){return `<h1>Welcome back, ${esc(S.user.name||"there")}</h1><p class="muted lead">Each context keeps its own samples and writing persona, so they never mix.</p>
+<div class="grid">${S.contexts.map(c=>`<button class="card" data-act="open" data-id="${c.id}"><h3>${esc(c.name)}</h3><p class="muted">${pl(c.samples.length,"sample")}, updated ${fmt(c.updated)}</p><p>${c.persona?esc(c.persona.voice):"No persona yet. Add writing samples to build one."}</p></button>`).join("")}
+<button class="card newcard" data-act="newctx">+ New context</button></div>`}
+
+function ctxPage(){const c=cur(),p=c.persona;
+return `<div class="head">${S.rename?`<input id="rn" class="title-in" type="text" value="${esc(c.name)}" aria-label="Context name"><button class="btn primary" data-act="saverename">Save name</button><button class="btn" data-act="cancelrename">Cancel</button>`:`<h1>${esc(c.name)}</h1><button class="btn" data-act="rename">Rename</button>`}<span class="sp"></span><button class="btn" data-act="addsamples">Add writing samples</button><button class="btn primary" data-act="gen">Generate writing</button></div>
+<div class="stats"><div class="card stat"><b>${c.samples.length}</b>Samples</div><div class="card stat"><b>${p?p.stats.words:0}</b>Words</div><div class="card stat"><b>${p?p.stats.avgSentence:"–"}</b>Words per sentence</div><div class="card stat"><b style="font-size:16px;margin-top:6px">${evid(p)}</b>Persona confidence</div></div>
+<div class="card"><h3>Persona overview</h3>${p?`<p>${esc(p.voice)}</p><div>${chips([p.tone,p.sentL,p.vocab])}</div>${p.conf==="low"?`<p class="muted">Limited evidence: this persona rests on only ${p.stats.words} words. Add more samples for a more reliable result.</p>`:""}`:`<p class="muted">This context has no persona yet. Add writing samples and ReWrite will build one.</p>`}</div>
+${p?`<h2 class="sec">Full persona</h2><div class="traits">${p.traits.map(t=>`<div class="card trait"><h3>${esc(t.k)}</h3><b>${esc(t.s)}</b><p>${esc(t.e)}</p></div>`).join("")}</div>`:""}
+<h2 class="sec">Writing samples</h2><div class="samples">${c.samples.map(s=>`<div class="card sample"><p>${esc(s.text.length>280?s.text.slice(0,280)+"…":s.text)}</p><div class="meta"><span>${pl(RewriteAI.wordCount(s.text),"word")}, added ${fmt(s.added)}</span><button class="link" data-act="rmsample" data-id="${s.id}">Remove</button></div></div>`).join("")||`<div class="card muted">No samples yet.</div>`}</div>
+<div class="row"><button class="btn" data-act="delctx">${S.confirmDel?"Click again to delete this context":"Delete context"}</button></div>`}
+
+function genPage(){const ok=S.contexts.filter(c=>c.persona);
+if(!S.gen.ctxId||!S.contexts.find(c=>c.id===S.gen.ctxId))S.gen.ctxId=(ok[0]||{}).id||null;
+return `<h1>Generate writing</h1><p class="muted lead">Choose the context whose persona should write. ReWrite never switches contexts for you.</p>
+<div class="card"><label for="gs" style="margin-top:0">Context</label><select id="gs" data-bind="gsel">${S.contexts.map(c=>`<option value="${c.id}" ${c.id===S.gen.ctxId?"selected":""}>${esc(c.name)}${c.persona?"":" (no persona)"}</option>`).join("")}</select>
+<label for="rq">Your request</label><textarea id="rq" data-bind="req">${esc(S.gen.req)}</textarea>
+<div class="row"><button class="btn primary" data-act="generate">Generate</button><button class="btn" data-act="compare">Try in every context</button></div></div>
+${(S.gen.out||[]).map(o=>`<div class="card out"><h3>${esc(o.name)}</h3>${o.text.split("\n").map(x=>`<p>${esc(x)}</p>`).join("")}<div>${chips(o.chips)}</div><button class="link" data-act="copy" data-text="${esc(o.text)}">Copy text</button></div>`).join("")}`}
+
+function settings(){return `<h1>Account settings</h1><p class="muted lead">The Chrome extension will use this same account and these contexts.</p>
+<div class="card"><label for="un" style="margin-top:0">Display name</label><input id="un" type="text" data-bind="uname" value="${esc(S.user.name)}">
+<label>Accent color</label><div class="sw">${Object.entries(ACCENTS).map(([n,h])=>`<button style="background:${h}" class="${S.user.accent===h?"on":""}" data-act="accent" data-color="${h}" aria-label="${n}" title="${n}"></button>`).join("")}</div>
+<div class="row"><button class="btn" data-act="restore">Restore sample data</button></div></div>`}
+
+function modal(){const nw=S.modal==="new";
+return `<div class="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="${nw?"New context":"Add writing samples"}"><h1 style="font-size:20px">${nw?"New context":"Add writing samples"}</h1>
+${nw?`<label for="mn">Context name</label><input id="mn" type="text" placeholder="Leave blank to get a suggested name">`:""}
+<label for="mt">Writing samples</label><textarea id="mt" placeholder="Paste text here. Separate several samples with a line of ---"></textarea>
+<label for="mf">Or upload text files</label><input id="mf" type="file" accept=".txt,.md,text/plain" multiple>
+<p class="muted">${nw?"Leave the samples empty to create an empty context and add writing later.":"The persona is rebuilt from all samples in this context."}</p>
+<div class="row"><button class="btn primary" data-act="${nw?"createctx":"addsamp"}">${nw?"Create context":"Add and update persona"}</button><button class="btn" data-act="closemodal">Cancel</button></div></div></div>`}
+
+function render(){document.documentElement.style.setProperty("--accent",S.user.accent);
+const pg=S.page==="ctx"&&cur()?ctxPage():S.page==="gen"?genPage():S.page==="settings"?settings():dash();
+$("#app").innerHTML=sidebar()+`<div class="scrim ${S.side?"show":""}" data-act="closeside"></div><main class="main"><button class="btn menu" data-act="menu">Menu</button>${pg}</main>`+(S.modal?modal():"");
+if(S.modal)setTimeout(()=>{const f=$("#modal input[type=text],#modal textarea");f&&f.focus()})}
+
+const split=t=>t.split(/\n\s*-{3,}\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>({id:uid(),text:x,added:Date.now()}));
+const go=(p,id)=>{S.page=p;if(id)S.ctxId=id;S.side=false;S.rename=false;S.confirmDel=false;render();window.scrollTo(0,0)};
+const touch=c=>{c.persona=RewriteAI.analyze(c.samples);c.updated=Date.now();save()};
+const run=c=>({name:c.name,...RewriteAI.generate(S.gen.req,c.persona)});
+
+document.addEventListener("click",e=>{
+if(e.target.classList.contains("overlay")){S.modal=null;return render()}
+const el=e.target.closest("[data-act]");if(!el)return;
+const a=el.dataset.act,id=el.dataset.id,c=cur();
+switch(a){
+case"menu":S.side=true;render();break;
+case"closeside":S.side=false;render();break;
+case"dash":go("dash");break;
+case"genNav":S.gen.out=null;go("gen");break;
+case"open":go("ctx",id);break;
+case"settings":go("settings");break;
+case"chrome":toast("The extension isn’t part of this prototype. It will connect to this account and your contexts.");break;
+case"newctx":S.side=false;S.modal="new";render();break;
+case"addsamples":S.modal="add";render();break;
+case"closemodal":S.modal=null;render();break;
+case"createctx":{const name=$("#mn").value.trim(),samples=split($("#mt").value);
+const n={id:uid(),name,created:Date.now(),updated:Date.now(),samples,persona:RewriteAI.analyze(samples)};
+n.name=name||(n.persona?n.persona.title:"Untitled context");
+S.contexts.push(n);S.modal=null;save();go("ctx",n.id);toast(n.persona?"Context created with a new persona.":"Empty context created. Add samples when you’re ready.");break}
+case"addsamp":{const s=split($("#mt").value);if(!s.length)return toast("Paste or upload some writing first.");
+c.samples.push(...s);touch(c);S.modal=null;render();toast("Samples added and persona updated.");break}
+case"rename":S.rename=true;render();$("#rn").focus();break;
+case"cancelrename":S.rename=false;render();break;
+case"saverename":{const v=$("#rn").value.trim();if(!v)return toast("Enter a name for this context.");c.name=v;c.updated=Date.now();S.rename=false;save();render();toast("Name saved. The persona is unchanged.");break}
+case"rmsample":c.samples=c.samples.filter(s=>s.id!==id);touch(c);render();toast("Sample removed and persona updated.");break;
+case"delctx":if(!S.confirmDel){S.confirmDel=true;render();break}
+S.contexts=S.contexts.filter(x=>x.id!==c.id);save();go("dash");toast("Context deleted.");break;
+case"gen":S.gen.ctxId=S.ctxId;S.gen.out=null;go("gen");break;
+case"generate":{const g=S.contexts.find(x=>x.id===S.gen.ctxId);
+if(!g||!g.persona)return toast("Choose a context that has a persona.");
+if(!S.gen.req.trim())return toast("Enter a request first.");
+S.gen.out=[run(g)];render();break}
+case"compare":{if(!S.gen.req.trim())return toast("Enter a request first.");
+S.gen.out=S.contexts.filter(x=>x.persona).map(run);render();break}
+case"copy":try{navigator.clipboard.writeText(el.dataset.text);toast("Copied.")}catch(err){toast("Select the text to copy it.")}break;
+case"accent":S.user.accent=el.dataset.color;save();render();break;
+case"restore":Object.assign(S,seed(),{page:"dash",ctxId:null});save();render();toast("Sample data restored.");break;
+}});
+document.addEventListener("input",e=>{const b=e.target.dataset.bind;
+if(b==="req")S.gen.req=e.target.value;
+if(b==="uname"){S.user.name=e.target.value;save()}});
+document.addEventListener("change",e=>{
+if(e.target.dataset.bind==="gsel"){S.gen.ctxId=e.target.value;S.gen.out=null;render()}
+if(e.target.id==="mf"){[...e.target.files].forEach(f=>{const r=new FileReader();r.onload=()=>{const t=$("#mt");if(t)t.value+=(t.value?"\n---\n":"")+r.result};r.readAsText(f)})}});
+render();
+</script>
+</body>
+</html>
